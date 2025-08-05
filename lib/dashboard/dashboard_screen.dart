@@ -25,7 +25,10 @@ class DashboardScreen extends GetView<DashboardController> {
                       final cat =
                           controller.dashboardModel.value.result?.category?[index] ??
                           CategoryModel();
-                      return Text(cat.name ?? '');
+                      return Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(cat.name ?? ''),
+                      );
                     },
                   ),
                 ),

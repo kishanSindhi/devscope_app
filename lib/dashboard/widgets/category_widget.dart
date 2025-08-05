@@ -31,25 +31,29 @@ class _CategoryWidgetState extends State<CategoryWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-          child: ListView.builder(
-            controller: _scrollController,
-            itemBuilder: (context, index) {
-              final subCat = widget.cat.subCategories![index];
-              return SubCategoryWidget(subCategory: subCat);
-            },
-            itemCount: widget.cat.subCategories?.length ?? 0,
+    return Visibility(
+      visible: widget.cat.subCategories?.isNotEmpty == true,
+      replacement: Center(child: Text("No data")),
+      child: Column(
+        children: [
+          Expanded(
+            child: ListView.builder(
+              controller: _scrollController,
+              itemBuilder: (context, index) {
+                final subCat = widget.cat.subCategories![index];
+                return SubCategoryWidget(subCategory: subCat);
+              },
+              itemCount: widget.cat.subCategories?.length ?? 0,
+            ),
           ),
-        ),
-        Obx(() {
-          return Visibility(
-            visible: controller.isLoadingMore.value,
-            child: CircularProgressIndicator(),
-          );
-        }),
-      ],
+          Obx(() {
+            return Visibility(
+              visible: controller.isLoadingMore.value,
+              child: CircularProgressIndicator(),
+            );
+          }),
+        ],
+      ),
     );
   }
 }
